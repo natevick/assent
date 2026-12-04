@@ -1,0 +1,10 @@
+Local.xcconfig
+*.p8
+*.mobileprovision
+*.xcuserstate
+xcuserdata/
+build/
+DerivedData/
+.DS_Store
+Vendor/
+Broker.xcodeproj/project.xcworkspace/
