@@ -13,4 +13,4 @@ An iOS app for approving an AI agent's requests: notifications with Approve and 
 
 ## License
 
-MIT
+[PolyForm Shield 1.0.0](LICENSE.md): use, change and share it for anything except a product that competes with it.
