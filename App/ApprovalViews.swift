@@ -239,9 +239,22 @@ struct StatusRow: View {
 
     var body: some View {
         if model.hasSession {
-            Label(model.live ? "The broker is down" : "Not live, reconnecting", systemImage: "wifi.exclamationmark")
-                .foregroundStyle(.orange)
+            if model.live {
+                Label("The broker is down", systemImage: "wifi.exclamationmark")
+                    .foregroundStyle(.orange)
+                    .accessibilityIdentifier("status")
+            } else {
+                Label {
+                    Text("Reconnecting…")
+                } icon: {
+                    Image(systemName: "antenna.radiowaves.left.and.right")
+                        .symbolEffect(.variableColor.iterative.reversing, options: .repeating)
+                        .foregroundStyle(.tint)
+                }
+                .foregroundStyle(.secondary)
+                .accessibilityLabel("Not live, reconnecting")
                 .accessibilityIdentifier("status")
+            }
         }
     }
 }

@@ -161,7 +161,7 @@ import UserNotifications
         }
     }
 
-    private static func decide(_ decision: Decision, _ id: Int, _ fingerprint: String?) async -> ActionOutcome {
+    static func decide(_ decision: Decision, _ id: Int, _ fingerprint: String?) async -> ActionOutcome {
         guard let fingerprint, !fingerprint.isEmpty else { return .openApp }
         guard await AppTailnet.keeper.readyForAction() else { return .tailnet(AppTailnet.keeper.state) }
         do {

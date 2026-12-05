@@ -4,6 +4,27 @@
 <dict>
 	<key>AppKeychainGroup</key>
 	<string>$(AppIdentifierPrefix)codes.vick.broker</string>
+	<key>INAlternativeAppNames</key>
+	<array>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>A Sent</string>
+			<key>INAlternativeAppNamePronunciationHint</key>
+			<string>uh sent</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Ascent</string>
+			<key>INAlternativeAppNamePronunciationHint</key>
+			<string>uh sent</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Accent</string>
+			<key>INAlternativeAppNamePronunciationHint</key>
+			<string>ak sent</string>
+		</dict>
+	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

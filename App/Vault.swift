@@ -4,7 +4,7 @@ import LocalAuthentication
 import Security
 
 extension KeychainItem {
-    static let quick = KeychainItem(account: "quick", groupField: "AppKeychainGroup", afterFirstUnlock: false)
+    static let quick = KeychainItem(account: "quick", groupField: "AppKeychainGroup", afterFirstUnlock: true)
     static let full = KeychainItem(account: "full", groupField: "AppKeychainGroup", afterFirstUnlock: false)
 }
 
