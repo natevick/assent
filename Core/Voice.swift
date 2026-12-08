@@ -39,7 +39,7 @@ struct VoiceDesk: Sendable {
 
     static func summary(_ request: DeviceRequest) -> String {
         let command = request.command.count > commandLimit ? String(request.command.prefix(commandLimit)) + "…" : request.command
-        return "\(request.card.title): \(command)"
+        return request.pending.root ? "root: \(command)" : command
     }
 
     static func text(_ outcome: ActionOutcome) -> String? {

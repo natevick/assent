@@ -100,7 +100,7 @@ import XCTest
         XCUIDevice.shared.press(.home)
         let live = try await get("__fp?id=\(id)")
         _ = try await get("__wantpush?id=\(id)&fp=\(fingerprint ?? live)")
-        let banner = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Approval #\(id)")).firstMatch
+        let banner = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Approval")).firstMatch
         XCTAssertTrue(banner.waitForExistence(timeout: 15))
         banner.press(forDuration: 1.2)
         let button = springboard.buttons[action].firstMatch

@@ -158,7 +158,7 @@ import XCTest
         XCUIDevice.shared.press(.home)
         let live = try await get("__fp?id=61")
         _ = try await get("__wantpush?id=61&fp=\(live)")
-        let banner = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Approval #61'")).firstMatch
+        let banner = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Approval'")).firstMatch
         XCTAssertTrue(banner.waitForExistence(timeout: 20))
         banner.press(forDuration: 1.2)
         let open = springboard.buttons["Open"].firstMatch
@@ -253,8 +253,8 @@ import XCTest
         _ = try await get("__add?id=63")
         let live = try await get("__fp?id=63")
         _ = try await get("__wantpush?id=63&fp=\(live)")
-        XCTAssertTrue(banner("Approval #63").waitForExistence(timeout: 20))
-        banner("Approval #63").tap()
+        XCTAssertTrue(banner("Approval").waitForExistence(timeout: 20))
+        banner("Approval").tap()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
         XCTAssertTrue(app.buttons["unlock"].waitForExistence(timeout: 10))
         XCUIDevice.shared.press(.home)
@@ -577,8 +577,8 @@ import XCTest
         XCUIDevice.shared.press(.home)
         let live = try await get("__fp?id=64")
         _ = try await get("__wantpush?id=64&fp=\(live)")
-        XCTAssertTrue(banner("Approval #64").waitForExistence(timeout: 20))
-        alertAction("Approval #64", "Open")
+        XCTAssertTrue(banner("Approval").waitForExistence(timeout: 20))
+        alertAction("Approval", "Open")
         let command = app.staticTexts["commandText"]
         XCTAssertTrue(command.waitForExistence(timeout: 15))
         XCTAssertTrue(command.isHittable)

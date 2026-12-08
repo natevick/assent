@@ -87,7 +87,7 @@ final class Delivery: @unchecked Sendable {
 
     func gone(_ id: Int) {
         change { next in
-            next.title = "Approval #\(id)"
+            next.title = "Approval"
             next.body = "Already decided or expired."
             next.categoryIdentifier = ""
         }

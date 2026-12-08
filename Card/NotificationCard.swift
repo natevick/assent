@@ -22,7 +22,7 @@ struct NotificationCard: Codable, Equatable, Sendable {
     var quickOff: String
     var tail: String?
 
-    var title: String { root ? "ROOT: approval #\(id)" : "Approval #\(id)" }
+    var title: String { root ? "ROOT approval" : "Approval" }
 
     var body: String {
         var lines = [command]

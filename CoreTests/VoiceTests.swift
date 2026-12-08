@@ -45,7 +45,7 @@ private func desk(_ log: VoiceLog, delivered: [DeliveredPush], results: [Int: No
     let delivered = [push(9, at: 300), push(7, at: 100), .init(identifier: "a", date: Date(timeIntervalSince1970: 50), event: .alert("x", count: 1)),
                      push(8, at: 200), push(7, at: 400, "n7b")]
     let spoken = await desk(log, delivered: delivered, results: [7: .found(request(7)), 8: .found(request(8)), 9: .found(request(9))]).waiting()
-    #expect(spoken == "3 waiting. Oldest: Approval #7: git fetch.")
+    #expect(spoken == "3 waiting. Oldest: git fetch.")
     #expect(await log.fetched == [7])
     let acted = await desk(log, delivered: delivered, results: [7: .found(request(7, fingerprint: "f7"))]).act(.deny) { await log.ask($0) }
     #expect(acted == "Denied. 2 more waiting.")
@@ -65,7 +65,7 @@ private func desk(_ log: VoiceLog, delivered: [DeliveredPush], results: [Int: No
     let log = VoiceLog()
     let delivered = [push(1, at: 10), push(2, at: 20), push(3, at: 30)]
     let results: [Int: NotificationFetcher.Result] = [1: .gone, 2: .found(request(2)), 3: .found(request(3))]
-    #expect(await desk(log, delivered: delivered, results: results).waiting() == "2 waiting. Oldest: Approval #2: git fetch.")
+    #expect(await desk(log, delivered: delivered, results: results).waiting() == "2 waiting. Oldest: git fetch.")
     #expect(await log.fetched == [1, 2])
     #expect(await desk(log, delivered: [push(1, at: 10)], results: [1: .gone]).waiting() == "Nothing is waiting in Assent.")
 }
@@ -76,7 +76,7 @@ private func desk(_ log: VoiceLog, delivered: [DeliveredPush], results: [Int: No
         #expect(await log.decided.isEmpty)
         await log.ask(prompt)
     }
-    #expect(await log.asked == ["Approve Approval #5: git fetch?"])
+    #expect(await log.asked == ["Approve git fetch?"])
     #expect(await log.decided == ["approve 5 f5"])
     #expect(spoken == "Approved.")
 }

@@ -153,7 +153,7 @@ import UserNotifications
             UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [identifier])
         case .replace(let text):
             let content = UNMutableNotificationContent()
-            content.title = "Approval #\(id)"
+            content.title = "Approval"
             content.body = text
             content.userInfo = PushEvent.approvalInfo(id)
             UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [identifier])
